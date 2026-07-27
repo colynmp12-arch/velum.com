@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VÉLUM | Comunidad Ciclista</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    
+    /* Efecto 3D / Tilt */
+    .perspective-container {
+      perspective: 1000px;
+    }
+    .tilt-3d {
+      transform: rotateY(-8deg) rotateX(4deg);
+      transition: transform 0.5s ease;
+    }
+    .tilt-3d:hover {
+      transform: rotateY(0deg) rotateX(0deg);
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-800 font-sans antialiased relative">
+
+  <!-- BOTONES FLOTANTES DE REDES SOCIALES (FIXED) -->
+  <div class="fixed bottom-6 right-6 z-50 flex flex-col gap-3">
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/velum_bike/" target="_blank" rel="noopener noreferrer" 
+       class="w-12 h-12 bg-slate-900/90 hover:bg-[#0284c7] text-white rounded-full flex items-center justify-center shadow-xl hover:scale-110 transition-all duration-300 backdrop-blur-md border border-white/20 group"
+       title="Instagram">
+      <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+      </svg>
+    </a>
+
+    <!-- TikTok -->
+    <a href="https://www.tiktok.com/@vlum646" target="_blank" rel="noopener noreferrer" 
+       class="w-12 h-12 bg-slate-900/90 hover:bg-[#0284c7] text-white rounded-full flex items-center justify-center shadow-xl hover:scale-110 transition-all duration-300 backdrop-blur-md border border-white/20 group"
+       title="TikTok">
+      <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 3 15.68 6.34 6.34 0 0 0 9.34 22a6.34 6.34 0 0 0 6.34-6.34V9.37a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-.86-.8z"/>
+      </svg>
+    </a>
+
+    <!-- UNACH / Sitio Oficial -->
+    <a href="https://www.unach.edu.ec/" target="_blank" rel="noopener noreferrer" 
+       class="w-12 h-12 bg-slate-900/90 hover:bg-[#0284c7] text-white rounded-full flex items-center justify-center shadow-xl hover:scale-110 transition-all duration-300 backdrop-blur-md border border-white/20 p-1 group"
+       title="UNACH / VÉLUM">
+      <img src="LOGO UNACH.jpg" alt="Logo UNACH" class="w-full h-full rounded-full object-cover">
+    </a>
+  </div>
+
+  <!-- BARRA DE NAVEGACIÓN -->
+  <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 py-4 px-8 flex justify-between items-center">
+    <a href="#inicio" class="flex items-center gap-2.5">
+      <img src="VELUM LOGO.png" alt="Logo VÉLUM" class="w-10 h-10 rounded-full object-cover border border-slate-200">
+      <span class="font-extrabold text-2xl text-slate-900 tracking-tight">VÉ<span class="text-[#0284c7]">LUM</span></span>
+    </a>
+
+    <div class="hidden md:flex items-center gap-8 font-medium text-slate-600 text-sm">
+      <a href="#funciones" class="hover:text-sky-500 transition">Funciones</a>
+      <a href="#tutorial" class="hover:text-sky-500 transition">Tutorial de Descarga</a>
+      <a href="#galeria" class="hover:text-sky-500 transition">Galería</a>
+      <a href="#beneficios" class="hover:text-sky-500 transition">Beneficios</a>
+      <a href="#faq" class="hover:text-sky-500 transition">FAQ</a>
+      <a href="#contacto" class="hover:text-sky-500 transition">Contacto</a>
+    </div>
+
+    <a href="#tutorial" class="bg-gradient-to-r from-[#38bdf8] to-[#0284c7] hover:brightness-90 text-white text-sm font-semibold px-6 py-2.5 rounded-full shadow-md transition-all">
+      Descargar
+    </a>
+  </nav>
+
+  <!-- SECCIÓN DE INICIO (HERO CON VIDEO EN 3D SIN RECUADRO) -->
+  <section id="inicio" class="max-w-7xl mx-auto px-6 py-12 lg:py-20 grid lg:grid-cols-2 items-center gap-12">
+    <div class="space-y-6">
+      <span class="inline-flex items-center gap-2 bg-sky-50 border border-sky-100 text-[#0284c7] font-semibold text-xs px-3.5 py-1.5 rounded-full uppercase tracking-wide">
+        📍 RIOBAMBA · ECUADOR
+      </span>
+      
+      <h1 class="text-6xl lg:text-7xl font-black text-slate-900 tracking-tight">
+        VÉ<span class="text-[#0284c7]">LUM</span>
+      </h1>
+
+      <p class="text-slate-600 text-lg leading-relaxed max-w-lg">
+        La aplicación que conecta a la comunidad ciclista de Riobamba para recorrer rutas seguras, descubrir nuevos destinos y compartir experiencias sobre dos ruedas.
+      </p>
+
+      <div id="descarga" class="flex flex-wrap items-center gap-4 pt-2">
+        <a href="#tutorial" class="bg-[#0284c7] hover:bg-sky-600 text-white text-sm font-semibold px-6 py-3.5 rounded-full flex items-center gap-2 shadow-lg shadow-sky-500/20 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          Ver Tutorial de Descarga
+        </a>
+        <a href="#tutorial" class="bg-white border border-slate-300 hover:border-slate-400 text-slate-800 text-sm font-semibold px-6 py-3.5 rounded-full flex items-center gap-2 transition shadow-sm">
+          Guía de Instalación
+        </a>
+      </div>
+
+      <div class="pt-2">
+        <a href="#funciones" class="text-[#0284c7] font-semibold text-sm hover:underline inline-flex items-center gap-1">
+          Explorar funciones &rsaquo;
+        </a>
+      </div>
+    </div>
+
+    <!-- REPRODUCTOR EN FORMATO VERTICAL TIKTOK (9:16) -->
+    <div class="flex justify-center lg:justify-end w-full perspective-container">
+      <div class="relative w-full max-w-xs overflow-hidden rounded-[2.55rem] shadow-2xl bg-transparent tilt-3d border-[8px] border-slate-900">
+        <video class="w-full h-full object-cover aspect-[9/16]" autoplay loop muted playsinline controls>
+          <source src="img,88.mp4"video/mp4">
+          Tu navegador no soporta la reproducción de video.
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN DE TUTORIAL DE DESCARGA -->
+  <section id="tutorial" class="py-20 bg-gradient-to-b from-slate-50 to-white border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <span class="text-[#0284c7] font-bold text-xs uppercase tracking-widest block mb-2">TUTORIAL DE DESCARGA</span>
+        <h2 class="text-4xl lg:text-5xl font-black text-slate-900 tracking-tight mb-4">¿Cómo descargar e instalar VÉLUM?</h2>
+        <p class="text-slate-500 text-base max-w-2xl mx-auto">Sigue estos sencillos pasos para instalar la aplicación en tu dispositivo móvil y comenzar a rodar por Riobamba.</p>
+      </div>
+
+      <!-- PASOS DE DESCARGA EN GRID -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
+        <!-- Paso 1 -->
+        <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 relative flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="w-10 h-10 bg-[#0284c7]/10 text-[#0284c7] font-black text-lg rounded-2xl flex items-center justify-center">01</span>
+              <div class="w-10 h-10 bg-sky-50 text-[#0284c7] rounded-full flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+              </div>
+            </div>
+            <h3 class="font-bold text-slate-900 text-xl mb-2">Selecciona tu Sistema</h3>
+            <p class="text-slate-500 text-sm leading-relaxed mb-4">
+              Elige la versión compatible con tu smartphone (Android APK o sistema iOS) desde el botón de descarga principal.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-100">
+            <span class="text-xs font-semibold text-[#0284c7] bg-sky-50 px-3 py-1 rounded-full">Android & iOS</span>
+          </div>
+        </div>
+
+        <!-- Paso 2 -->
+        <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 relative flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="w-10 h-10 bg-[#0284c7]/10 text-[#0284c7] font-black text-lg rounded-2xl flex items-center justify-center">02</span>
+              <div class="w-10 h-10 bg-sky-50 text-[#0284c7] rounded-full flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              </div>
+            </div>
+            <h3 class="font-bold text-slate-900 text-xl mb-2">Descarga el Archivo</h3>
+            <p class="text-slate-500 text-sm leading-relaxed mb-4">
+              Inicia la descarga directa del paquete de instalación (.apk o instalador beta) en el almacenamiento de tu teléfono.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-100">
+            <span class="text-xs font-semibold text-[#0284c7] bg-sky-50 px-3 py-1 rounded-full">Descarga Segura</span>
+          </div>
+        </div>
+
+        <!-- Paso 3 -->
+        <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 relative flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="w-10 h-10 bg-[#0284c7]/10 text-[#0284c7] font-black text-lg rounded-2xl flex items-center justify-center">03</span>
+              <div class="w-10 h-10 bg-sky-50 text-[#0284c7] rounded-full flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              </div>
+            </div>
+            <h3 class="font-bold text-slate-900 text-xl mb-2">Permite la Instalación</h3>
+            <p class="text-slate-500 text-sm leading-relaxed mb-4">
+              Si es tu primera vez instalando una APK externa, activa la opción <i>"Permitir desde esta fuente"</i> en los ajustes de seguridad.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-100">
+            <span class="text-xs font-semibold text-[#0284c7] bg-sky-50 px-3 py-1 rounded-full">Ajustes de Seguridad</span>
+          </div>
+        </div>
+
+        <!-- Paso 4 -->
+        <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 relative flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="w-10 h-10 bg-[#0284c7]/10 text-[#0284c7] font-black text-lg rounded-2xl flex items-center justify-center">04</span>
+              <div class="w-10 h-10 bg-sky-50 text-[#0284c7] rounded-full flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </div>
+            </div>
+            <h3 class="font-bold text-slate-900 text-xl mb-2">¡Abre y Regístrate!</h3>
+            <p class="text-slate-500 text-sm leading-relaxed mb-4">
+              Abre VÉLUM, crea tu cuenta o inicia sesión, ¡y estarás listo para explorar rutas, recibir alertas y pedalear con la comunidad!
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-100">
+            <span class="text-xs font-semibold text-[#0284c7] bg-sky-50 px-3 py-1 rounded-full">¡Listo para usar!</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBSECCIÓN: CÓDIGOS QR SIMULADOR Y PROYECTO EXPO GO -->
+      <div class="mt-12 bg-white border border-slate-200/80 rounded-3xl p-8 shadow-sm">
+        <div class="text-center max-w-xl mx-auto mb-8">
+          <span class="inline-block bg-sky-50 text-[#0284c7] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">PRUEBA VÉLUM EN EXPO GO</span>
+          <h3 class="text-2xl font-bold text-slate-900">Escanea e instala el Proyecto</h3>
+          <p class="text-slate-500 text-sm mt-1">Sigue el proceso en dos sencillos pasos: descarga primero la app cliente Expo Go y después escanea el código del proyecto VÉLUM.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          <!-- Paso 1: iOS -->
+          <div class="flex flex-col items-center bg-slate-50 p-6 rounded-2xl border border-slate-100 text-center">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Paso 1 (iOS)</span>
+            <h4 class="font-bold text-slate-800 mb-3">Expo Go en App Store</h4>
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://apps.apple.com/app/expo-go/id982107779" alt="QR Expo Go iOS" class="w-36 h-36 rounded-xl bg-white p-2 border border-slate-200 shadow-sm mb-4">
+            <a href="https://apps.apple.com/app/expo-go/id982107779" target="_blank" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-4 py-2 rounded-full transition">
+              Descargar para iOS
+            </a>
+          </div>
+
+          <!-- Paso 1: Android -->
+          <div class="flex flex-col items-center bg-slate-50 p-6 rounded-2xl border border-slate-100 text-center">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Paso 1 (Android)</span>
+            <h4 class="font-bold text-slate-800 mb-3">Expo Go en Google Play</h4>
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://play.google.com/store/apps/details?id=host.exp.exponent" alt="QR Expo Go Android" class="w-36 h-36 rounded-xl bg-white p-2 border border-slate-200 shadow-sm mb-4">
+            <a href="https://play.google.com/store/apps/details?id=host.exp.exponent" target="_blank" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-4 py-2 rounded-full transition">
+              Descargar para Android
+            </a>
+          </div>
+
+          <!-- Paso 2: Código QR Proyecto VÉLUM -->
+          <div class="flex flex-col items-center bg-sky-50/70 p-6 rounded-2xl border border-sky-100 text-center relative overflow-hidden">
+            <span class="text-xs font-bold text-[#0284c7] uppercase tracking-wider mb-2">Paso 2 (Proyecto)</span>
+            <h4 class="font-bold text-slate-900 mb-3">Abrir App VÉLUM</h4>
+            <img src="CODIGO QR EXP.png" alt="QR Proyecto VÉLUM Expo Go" class="w-36 h-36 rounded-xl bg-white p-2 border border-sky-200 shadow-md mb-4 object-contain">
+            <span class="bg-[#0284c7] text-white text-xs font-semibold px-4 py-2 rounded-full shadow-sm inline-flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"/></svg>
+              Escanear desde Expo Go
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBSECCIÓN: VIDEO TUTORIAL DE DESCARGA (DISEÑO SMARTPHONE / TIKTOK) -->
+      <div class="mt-8 bg-white border border-slate-200/80 rounded-3xl p-8 shadow-sm">
+        <div class="text-center max-w-xl mx-auto mb-8">
+          <span class="inline-block bg-sky-50 text-[#0284c7] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-2">VIDEO TUTORIAL</span>
+          <h3 class="text-2xl font-bold text-slate-900">Video Explicativo de Instalación</h3>
+          <p class="text-slate-500 text-sm mt-1">Sigue el proceso paso a paso reproduciendo el siguiente video guiado para la descarga de VÉLUM.</p>
+        </div>
+
+        <!-- MOCKUP DE CELULAR TIKTOK (9:16) -->
+        <div class="flex justify-center items-center my-4">
+          <div class="relative w-full max-w-[280px] sm:max-w-xs rounded-[2.5rem] border-[8px] border-slate-900 bg-black shadow-2xl overflow-hidden aspect-[9/16]">
+            <!-- Isla dinámica / Notch decorativo -->
+            <div class="absolute top-2 left-1/2 -translate-x-1/2 w-20 h-4 bg-slate-900 rounded-full z-20 pointer-events-none"></div>
+
+            <video class="w-full h-full object-cover" controls poster="pantalla.jpeg" playsinline>
+              <source src="tutorial_1MTfdFgm.mp4" type="video/mp4">
+              Tu navegador no soporta la reproducción de video.
+            </video>
+          </div>
+        </div>
+      </div>
+
+      <!-- TARJETA DE RECOMENDACIÓN / CONTACTO -->
+      <div class="mt-8 bg-sky-50 border border-sky-100 rounded-3xl p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 bg-[#0284c7] text-white rounded-2xl flex items-center justify-center shrink-0 shadow-md shadow-sky-500/20">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div>
+            <h4 class="font-bold text-slate-900 text-lg">¿Necesitas ayuda durante la instalación?</h4>
+            <p class="text-slate-600 text-sm mt-1">Si tienes algún inconveniente al descargar la app, revisa la sección de Preguntas Frecuentes o escríbenos directamente a nuestro equipo de soporte.</p>
+          </div>
+        </div>
+        <a href="#contacto" class="bg-[#0284c7] hover:bg-sky-600 text-white font-semibold px-6 py-3 rounded-full text-sm shrink-0 transition shadow-md shadow-sky-500/10">
+          Soporte VÉLUM
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN DE FUNCIONES -->
+  <section id="funciones" class="py-20 bg-white border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <span class="text-[#0284c7] font-bold text-xs uppercase tracking-widest block mb-2">FUNCIONES</span>
+        <h2 class="text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">Todo lo que necesitas para pedalear</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+        <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow flex flex-col items-start">
+          <div class="w-12 h-12 bg-[#0284c7] text-white rounded-full flex items-center justify-center mb-6 shadow-md shadow-sky-500/20">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+          </div>
+          <h3 class="font-bold text-slate-900 text-lg mb-2 leading-snug">Descubre rutas urbanas</h3>
+          <p class="text-slate-500 text-sm leading-relaxed">Explora recorridos verificados por la comunidad ciclista de Riobamba.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow flex flex-col items-start">
+          <div class="w-12 h-12 bg-[#0284c7] text-white rounded-full flex items-center justify-center mb-6 shadow-md shadow-sky-500/20">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+          </div>
+          <h3 class="font-bold text-slate-900 text-lg mb-2 leading-snug">Navegación GPS</h3>
+          <p class="text-slate-500 text-sm leading-relaxed">Sigue tu ruta paso a paso con guía en tiempo real.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow flex flex-col items-start">
+          <div class="w-12 h-12 bg-[#0284c7] text-white rounded-full flex items-center justify-center mb-6 shadow-md shadow-sky-500/20">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <h3 class="font-bold text-slate-900 text-lg mb-2 leading-snug">Registro de recorridos</h3>
+          <p class="text-slate-500 text-sm leading-relaxed">Guarda distancia, tiempo y velocidad de cada salida.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow flex flex-col items-start">
+          <div class="w-12 h-12 bg-[#0284c7] text-white rounded-full flex items-center justify-center mb-6 shadow-md shadow-sky-500/20">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+          </div>
+          <h3 class="font-bold text-slate-900 text-lg mb-2 leading-snug">Alertas comunitarias</h3>
+          <p class="text-slate-500 text-sm leading-relaxed">Reporta y recibe avisos de tráfico, obstáculos o peligros.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow flex flex-col items-start">
+          <div class="w-12 h-12 bg-[#0284c7] text-white rounded-full flex items-center justify-center mb-6 shadow-md shadow-sky-500/20">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          </div>
+          <h3 class="font-bold text-slate-900 text-lg mb-2 leading-snug">Publicaciones de la comunidad</h3>
+          <p class="text-slate-500 text-sm leading-relaxed">Comparte fotos, rutas y experiencias con otros ciclistas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN DE GALERÍA -->
+  <section id="galeria" class="py-20 bg-slate-50/70 border-t border-slate-100 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-12">
+        <span class="text-[#0284c7] font-bold text-xs uppercase tracking-widest block mb-2">GALERÍA</span>
+        <h2 class="text-4xl lg:text-5xl font-black text-slate-900 tracking-tight mb-3">Explora la aplicación</h2>
+        <p class="text-slate-500 text-base max-w-xl mx-auto">Haz clic o desliza en cualquier pantalla para ver la arquitectura visual en detalle.</p>
+      </div>
+
+      <div class="relative group">
+        <button onclick="scrollGallery('left')" class="absolute -left-4 md:-left-2 top-1/2 -translate-y-1/2 z-20 w-12 h-12 bg-white/90 backdrop-blur-md rounded-full border border-slate-200 shadow-lg flex items-center justify-center text-slate-700 hover:text-[#0284c7] hover:bg-white transition-all">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
+        </button>
+
+        <div id="gallery-carousel" class="flex gap-6 overflow-x-auto snap-x snap-mandatory py-6 px-2 no-scrollbar scroll-smooth">
+          <div class="snap-center shrink-0 w-[270px] md:w-[310px] bg-sky-50/60 p-6 rounded-3xl border border-sky-100 flex flex-col items-center shadow-sm hover:shadow-xl transition-all duration-300">
+            <div class="relative w-full aspect-[9/19] rounded-3xl overflow-hidden shadow-md bg-white mb-5 border border-slate-200">
+              <img src="pantalla.jpeg" alt="Inicio de Sesión Vélum" class="w-full h-full object-cover">
+            </div>
+            <h3 class="font-bold text-[#0284c7] text-lg">Inicio de sesión</h3>
+            <p class="text-xs text-slate-500 mt-1">Acceso seguro con correo y usuario</p>
+          </div>
+
+          <div class="snap-center shrink-0 w-[270px] md:w-[310px] bg-sky-50/60 p-6 rounded-3xl border border-sky-100 flex flex-col items-center shadow-sm hover:shadow-xl transition-all duration-300">
+            <div class="relative w-full aspect-[9/19] rounded-3xl overflow-hidden shadow-md bg-white mb-5 border border-slate-200">
+              <img src="inicio.jpeg" alt="Pantalla de Inicio Vélum" class="w-full h-full object-cover">
+            </div>
+            <h3 class="font-bold text-[#0284c7] text-lg">Inicio</h3>
+            <p class="text-xs text-slate-500 mt-1">Navegación principal y accesos rápidos</p>
+          </div>
+
+          <div class="snap-center shrink-0 w-[270px] md:w-[310px] bg-sky-50/60 p-6 rounded-3xl border border-sky-100 flex flex-col items-center shadow-sm hover:shadow-xl transition-all duration-300">
+            <div class="relative w-full aspect-[9/19] rounded-3xl overflow-hidden shadow-md bg-white mb-5 border border-slate-200">
+              <img src="gps.jpeg" alt="Pantalla GPS Vélum" class="w-full h-full object-cover">
+            </div>
+            <h3 class="font-bold text-[#0284c7] text-lg">GPS</h3>
+            <p class="text-xs text-slate-500 mt-1">Rastreo de ruta y métricas en vivo</p>
+          </div>
+
+          <div class="snap-center shrink-0 w-[270px] md:w-[310px] bg-sky-50/60 p-6 rounded-3xl border border-sky-100 flex flex-col items-center shadow-sm hover:shadow-xl transition-all duration-300">
+            <div class="relative w-full aspect-[9/19] rounded-3xl overflow-hidden shadow-md bg-white mb-5 border border-slate-200">
+              <img src="publicaciones.jpeg" alt="Publicaciones Vélum" class="w-full h-full object-cover">
+            </div>
+            <h3 class="font-bold text-[#0284c7] text-lg">Publicaciones</h3>
+            <p class="text-xs text-slate-500 mt-1">Feed social de la comunidad ciclista</p>
+          </div>
+
+          <div class="snap-center shrink-0 w-[270px] md:w-[310px] bg-sky-50/60 p-6 rounded-3xl border border-sky-100 flex flex-col items-center shadow-sm hover:shadow-xl transition-all duration-300">
+            <div class="relative w-full aspect-[9/19] rounded-3xl overflow-hidden shadow-md bg-white mb-5 border border-slate-200">
+              <img src="ranking.jpeg" alt="Ranking Vélum" class="w-full h-full object-cover">
+            </div>
+            <h3 class="font-bold text-[#0284c7] text-lg">Ranking</h3>
+            <p class="text-xs text-slate-500 mt-1">Tabla de posiciones y líderes</p>
+          </div>
+
+          <div class="snap-center shrink-0 w-[270px] md:w-[310px] bg-sky-50/60 p-6 rounded-3xl border border-sky-100 flex flex-col items-center shadow-sm hover:shadow-xl transition-all duration-300">
+            <div class="relative w-full aspect-[9/19] rounded-3xl overflow-hidden shadow-md bg-white mb-5 border border-slate-200">
+              <img src="perfil.jpeg" alt="Perfil Vélum" class="w-full h-full object-cover">
+            </div>
+            <h3 class="font-bold text-[#0284c7] text-lg">Perfil</h3>
+            <p class="text-xs text-slate-500 mt-1">Estadísticas, medallas e insignia ciclista</p>
+          </div>
+
+          <div class="snap-center shrink-0 w-[270px] md:w-[310px] bg-sky-50/60 p-6 rounded-3xl border border-sky-100 flex flex-col items-center shadow-sm hover:shadow-xl transition-all duration-300">
+            <div class="relative w-full aspect-[9/19] rounded-3xl overflow-hidden shadow-md bg-white mb-5 border border-slate-200">
+              <img src="alerta.jpeg" alt="Alertas Vélum" class="w-full h-full object-cover">
+            </div>
+            <h3 class="font-bold text-[#0284c7] text-lg">Alertas</h3>
+            <p class="text-xs text-slate-500 mt-1">Alertas de rutas</p>
+          </div>
+        </div>
+
+        <button onclick="scrollGallery('right')" class="absolute -right-4 md:-right-2 top-1/2 -translate-y-1/2 z-20 w-12 h-12 bg-white/90 backdrop-blur-md rounded-full border border-slate-200 shadow-lg flex items-center justify-center text-slate-700 hover:text-[#0284c7] hover:bg-white transition-all">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN DE BENEFICIOS -->
+  <section id="beneficios" class="py-20 bg-sky-50/50 border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <span class="text-[#0284c7] font-bold text-xs uppercase tracking-widest block mb-2">BENEFICIOS</span>
+        <h2 class="text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">Pedalea con confianza</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow flex flex-col items-start">
+          <div class="w-12 h-12 text-[#0284c7] flex items-center justify-center mb-6">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <h3 class="font-bold text-slate-900 text-xl mb-2">Mayor seguridad</h3>
+          <p class="text-slate-500 text-sm leading-relaxed">Rutas y alertas verificadas por otros ciclistas.</p>
+        </div>
+
+        <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow flex flex-col items-start">
+          <div class="w-12 h-12 text-[#0284c7] flex items-center justify-center mb-6">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <h3 class="font-bold text-slate-900 text-xl mb-2">Información en tiempo real</h3>
+          <p class="text-slate-500 text-sm leading-relaxed">Estado del tráfico y del clima durante tu recorrido.</p>
+        </div>
+
+        <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow flex flex-col items-start">
+          <div class="w-12 h-12 text-[#0284c7] flex items-center justify-center mb-6">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          </div>
+          <h3 class="font-bold text-slate-900 text-xl mb-2">Comunidad colaborativa</h3>
+          <p class="text-slate-500 text-sm leading-relaxed">Miles de ciclistas compartiendo experiencias.</p>
+        </div>
+
+        <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow flex flex-col items-start">
+          <div class="w-12 h-12 text-[#0284c7] flex items-center justify-center mb-6">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+          </div>
+          <h3 class="font-bold text-slate-900 text-xl mb-2">Descubre nuevos lugares</h3>
+          <p class="text-slate-500 text-sm leading-relaxed">Rincones de Riobamba que solo se ven sobre dos ruedas.</p>
+        </div>
+
+        <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow flex flex-col items-start">
+          <div class="w-12 h-12 text-[#0284c7] flex items-center justify-center mb-6">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          </div>
+          <h3 class="font-bold text-slate-900 text-xl mb-2">Registro de estadísticas</h3>
+          <p class="text-slate-500 text-sm leading-relaxed">Mide tu progreso semana a semana.</p>
+        </div>
+
+        <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow flex flex-col items-start">
+          <div class="w-12 h-12 text-[#0284c7] flex items-center justify-center mb-6">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+          </div>
+          <h3 class="font-bold text-slate-900 text-xl mb-2">Ciclismo sostenible</h3>
+          <p class="text-slate-500 text-sm leading-relaxed">Muévete cuidando el planeta y tu salud.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN DE PREGUNTAS FRECUENTES (FAQ) -->
+  <section id="faq" class="py-20 bg-[#f0f9ff]/80 border-t border-slate-100">
+    <div class="max-w-3xl mx-auto px-6">
+      <div class="text-center mb-12">
+        <span class="text-[#0284c7] font-bold text-xs uppercase tracking-widest block mb-2">PREGUNTAS FRECUENTES</span>
+        <h2 class="text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">Resolvemos tus dudas</h2>
+      </div>
+
+      <div class="space-y-4">
+        <details class="group bg-white rounded-2xl border border-slate-100 shadow-sm p-6 transition-all duration-300 [&_summary::-webkit-details-marker]:hidden">
+          <summary class="flex items-center justify-between cursor-pointer font-bold text-slate-900 text-lg">
+            <span>¿Qué es VÉLUM?</span>
+            <span class="transition-transform duration-300 group-open:rotate-180 text-slate-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+            </span>
+          </summary>
+          <p class="mt-3 text-slate-500 text-sm leading-relaxed">
+            Una app desarrollada en la UNACH que conecta a la comunidad ciclista de Riobamba con rutas, navegación y alertas en tiempo real.
+          </p>
+        </details>
+
+        <details class="group bg-white rounded-2xl border border-slate-100 shadow-sm p-6 transition-all duration-300 [&_summary::-webkit-details-marker]:hidden">
+          <summary class="flex items-center justify-between cursor-pointer font-bold text-slate-900 text-lg">
+            <span>¿Es gratuita?</span>
+            <span class="transition-transform duration-300 group-open:rotate-180 text-slate-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+            </span>
+          </summary>
+          <p class="mt-3 text-slate-500 text-sm leading-relaxed">
+            Sí, VÉLUM es 100% gratuita para toda la comunidad urbana y ciclista de la ciudad de Riobamba y sus alrededores.
+          </p>
+        </details>
+
+        <details class="group bg-white rounded-2xl border border-slate-100 shadow-sm p-6 transition-all duration-300 [&_summary::-webkit-details-marker]:hidden">
+          <summary class="flex items-center justify-between cursor-pointer font-bold text-slate-900 text-lg">
+            <span>¿Cómo puedo subir una nueva ruta?</span>
+            <span class="transition-transform duration-300 group-open:rotate-180 text-slate-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+            </span>
+          </summary>
+          <p class="mt-3 text-slate-500 text-sm leading-relaxed">
+            Solo inicia la grabación en el apartado GPS de la aplicación durante tu recorrido y al finalizar presiona "Guardar y Compartir".
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN DE CONTACTO Y PIE DE PÁGINA -->
+  <footer id="contacto" class="bg-slate-900 text-white py-16 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+      <div>
+        <div class="flex items-center gap-2.5 mb-4">
+          <img src="VELUM LOGO.png" alt="Logo VÉLUM" class="w-10 h-10 rounded-full object-cover border border-slate-700">
+          <span class="font-extrabold text-2xl text-white tracking-tight">VÉ<span class="text-[#38bdf8]">LUM</span></span>
+        </div>
+        <p class="text-slate-400 text-sm leading-relaxed">
+          Proyecto orientado a impulsar la movilidad sostenible y el ciclismo seguro en Riobamba, Ecuador.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-lg mb-4 text-white">Enlaces Rápidos</h4>
+        <ul class="space-y-2 text-slate-400 text-sm">
+          <li><a href="#inicio" class="hover:text-sky-400 transition">Inicio</a></li>
+          <li><a href="#tutorial" class="hover:text-sky-400 transition">Tutorial de Descarga</a></li>
+          <li><a href="#funciones" class="hover:text-sky-400 transition">Funciones</a></li>
+          <li><a href="#galeria" class="hover:text-sky-400 transition">Galería</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-bold text-lg mb-4 text-white">Contacto</h4>
+        <p class="text-slate-400 text-sm leading-relaxed">
+          Riobamba, Chimborazo - Ecuador<br>
+          Universidad Nacional de Chimborazo (UNACH)<br>
+          soporte@velumapp.com
+        </p>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 pt-8 border-t border-slate-800 text-center text-slate-500 text-xs">
+      &copy; 2026 VÉLUM. Todos los derechos reservados.
+    </div>
+  </footer>
+
+  <!-- SCRIPT PARA EL SCROLL DE LA GALERÍA -->
+  <script>
+    function scrollGallery(direction) {
+      const carousel = document.getElementById('gallery-carousel');
+      const scrollAmount = 320;
+      if (direction === 'left') {
+        carousel.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+      } else {
+        carousel.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+      }
+    }
+  </script>
+</body>
+</html>
